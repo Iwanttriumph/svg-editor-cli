@@ -1,0 +1,9 @@
+dir
+init
+create g group
+create circle x 1 2 3 in group
+stats
+undo
+stats
+redo
+stats

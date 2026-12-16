@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">
+  <g id="flowchart">
+    <rect id="start" x="120" y="100" width="160" height="60" fill="#4a90d9"/>
+    <text x="140" y="135">开始</text>
+    <g id="process" data-kind="box">
+      <rect id="process-rect" x="520" y="100" width="160" height="60"/>
+      <text id="process-label" x="540" y="135">处理数据</text>
+    </g>
+  </g>
+</svg>

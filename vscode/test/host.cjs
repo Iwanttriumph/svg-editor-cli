@@ -1,0 +1,27 @@
+const vs = require('vscode');
+const assert = require('node:assert/strict');
+exports.run = async function() {
+  const {badge}=await vs.extensions.getExtension('group28.svg-outline-lab').activate();
+  const file=name=>vs.Uri.joinPath(vs.workspace.workspaceFolders[0].uri,name);
+  assert.equal((await badge.provideFileDecoration(file('example.svg'))).badge,'[]');
+  for(const name of ['notes.txt','folder.svg']) assert.equal(await badge.provideFileDecoration(file(name)),undefined);
+  const doc=await vs.workspace.openTextDocument(file('example.svg'));
+  const editor=await vs.window.showTextDocument(doc);
+  const symbols=()=>vs.commands.executeCommand('vscode.executeDocumentSymbolProvider',doc.uri);
+  const first=(await symbols()).find(x=>x.name==='svg');
+  const rect=first.children[0].children[0];
+  assert.equal(rect.name,'rect#start');
+  assert.equal(rect.selectionRange.start.line,2);
+  const original=doc.getText();
+  const replace=async text=>editor.edit(e=>e.replace(new vs.Range(doc.positionAt(0),doc.positionAt(doc.getText().length)),text));
+  await replace('<svg><');
+  assert.equal((await symbols() ?? []).length,0);
+  await replace('<svg id="changed"/>');
+  assert.equal((await symbols())[0].name,'svg#changed');
+  await replace(original);
+  await vs.commands.executeCommand('workbench.action.files.revert');
+  await vs.commands.executeCommand('outline.focus');
+  editor.selection=new vs.Selection(rect.selectionRange.start,rect.selectionRange.end);
+  console.log('PASS: VS Code host badges, symbols, edit, malformed XML and recovery');
+  if(process.env.SVG_SHOWCASE) await new Promise(r=>setTimeout(r,180000));
+};
