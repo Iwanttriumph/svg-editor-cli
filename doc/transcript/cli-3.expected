@@ -1,0 +1,11 @@
+svg-editor 0.1 — type 'help' for commands
+[DIR]  docs
+[FILE]  .hidden
+canvas 800x600 created
+g#group created
+circle#x created in g#group
+circle: 1  (total 1, containers 1)
+undone: circle#x created in g#group
+(total 0, containers 1)
+redone: circle#x created in g#group
+circle: 1  (total 1, containers 1)

@@ -8,6 +8,12 @@
     },
     {
       "module": "./plugins/box"
+    },
+    {
+      "module": "./plugins/boxTag"
+    },
+    {
+      "module": "./plugins/star"
     }
   ]
 }

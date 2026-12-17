@@ -1,0 +1,10 @@
+{
+  "name": "@svgframe/plugin-boxTag",
+  "type": "module",
+  "main": "index.js",
+  "contributes": {
+    "decorators": [
+      "box-type-label"
+    ]
+  }
+}

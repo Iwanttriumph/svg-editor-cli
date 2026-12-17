@@ -1,3 +1,5 @@
+import boxTag from '../plugins/boxTag/index.js';
+import star from '../plugins/star/index.js';
 import box from '../plugins/box/index.js';
 import stats from '../plugins/stats/index.js';
 import dir from '../plugins/dir/index.js';
@@ -10,6 +12,8 @@ const defaults:Entry[]=[
   {module:'./plugins/stats',plugin:stats},
   {module:'./plugins/dir',plugin:dir},
   {module:'./plugins/box',plugin:box},
+  {module:'./plugins/boxTag',plugin:boxTag},
+  {module:'./plugins/star',plugin:star},
 ];
 const {registry,cli}=await boot();
 const args=process.argv.slice(2);
