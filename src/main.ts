@@ -1,9 +1,13 @@
+import stats from '../plugins/stats/index.js';
+import dir from '../plugins/dir/index.js';
 import { resolve } from 'node:path';
 import { boot,root } from './host/Bootstrap.js';
 import { configuration,load,type Entry } from './host/Loader.js';
 import { Repl } from './cli/Repl.js';
 
 const defaults:Entry[]=[
+  {module:'./plugins/stats',plugin:stats},
+  {module:'./plugins/dir',plugin:dir},
 ];
 const {registry,cli}=await boot();
 const args=process.argv.slice(2);
