@@ -1,0 +1,35 @@
+{
+  "name": "@svgframe/builtin",
+  "type": "module",
+  "contributes": {
+    "shapes": [
+      "rect",
+      "circle",
+      "ellipse",
+      "line",
+      "text",
+      "g"
+    ],
+    "commands": [
+      "init",
+      "read",
+      "save",
+      "canvas",
+      "create",
+      "delete",
+      "move",
+      "scale",
+      "set",
+      "group",
+      "ungroup",
+      "addto",
+      "front",
+      "back",
+      "tree",
+      "show",
+      "undo",
+      "redo",
+      "help"
+    ]
+  }
+}

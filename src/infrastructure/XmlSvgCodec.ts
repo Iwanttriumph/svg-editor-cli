@@ -76,6 +76,7 @@ export class XmlSvgCodec implements SvgCodec {
           if (shape.text !== undefined) shape.importPresentation('font-size', Numbers.format(Numbers.finite(effective['font-size'] ?? '16', 'font-size') * transform.scale));
         }
       }
+      this.factory.validate(shape);
       return shape;
     };
     for (const node of Array.from(root.childNodes)) if ((node.nodeType === 3 || node.nodeType === 4) && node.nodeValue?.trim()) throw new EditorError('unexpected text in SVG root');
@@ -93,6 +94,7 @@ export class XmlSvgCodec implements SvgCodec {
     const append = (shape: Shape, parent: XmlElement): void => {
       const element = xml.createElementNS(XmlSvgCodec.namespace, shape.type);
       element.setAttribute('id', shape.id);
+      if(shape.kind!==shape.type)element.setAttribute('data-kind',shape.kind);
       for (const [key, value] of Object.entries(shape.attributes())) element.setAttribute(key, value);
       if (shape.text !== undefined) element.appendChild(xml.createTextNode(shape.text));
       parent.appendChild(element);

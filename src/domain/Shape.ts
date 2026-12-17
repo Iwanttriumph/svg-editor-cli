@@ -13,6 +13,8 @@ export abstract class Shape {
     this.#nonnegative = new Set(nonnegative);
     for (const [key, value] of Object.entries(geometry)) this.assignNumber(key, value);
   }
+  get kind(): string { return this.type; }
+  get creation(): string { return this.label + " created"; }
   get id(): string { return this.#id; }
   get label(): string { return `${this.type}#${this.id}`; }
   get children(): readonly Shape[] { return []; }

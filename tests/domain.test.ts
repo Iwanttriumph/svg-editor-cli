@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
+import { factoryForTests } from './Factory.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
 
 test('six polymorphic shapes support movement, scaling, styles and independent clones', () => {
-  const factory = new ShapeFactory();
+  const factory = factoryForTests();
   const shapes = [
     factory.create('rect', 'r', ['1', '2', '3', '4']),
     factory.create('circle', 'c', ['1', '2', '3']),
@@ -26,7 +26,7 @@ test('six polymorphic shapes support movement, scaling, styles and independent c
 });
 
 test('composite operations, grouping order, cycle rejection and top-level ungroup rule', () => {
-  const factory = new ShapeFactory(), doc = new SvgDocument();
+  const factory = factoryForTests(), doc = new SvgDocument();
   doc.add(factory.create('g', 'scene', []));
   doc.add(factory.create('rect', 'a', ['1', '2', '3', '4']), 'scene');
   doc.add(factory.create('circle', 'b', ['5', '6', '7']), 'scene');
@@ -43,7 +43,7 @@ test('composite operations, grouping order, cycle rejection and top-level ungrou
 });
 
 test('document enforces unique case-sensitive ids and clones the entire tree', () => {
-  const factory = new ShapeFactory(), doc = new SvgDocument();
+  const factory = factoryForTests(), doc = new SvgDocument();
   doc.add(factory.create('g', 'g', []));
   doc.add(factory.create('circle', 'A', ['0', '0', '1']), 'g');
   doc.add(factory.create('circle', 'a', ['0', '0', '1']), 'g');
@@ -57,7 +57,7 @@ test('document enforces unique case-sensitive ids and clones the entire tree', (
 });
 
 test('each leaf moves and scales every geometry field and text attributes stay separate', () => {
-  const factory = new ShapeFactory();
+  const factory = factoryForTests();
   const cases = [
     { type: 'rect', params: ['1', '2', '3', '4'], expected: { x: '8', y: '12', width: '6', height: '8' } },
     { type: 'circle', params: ['1', '2', '3'], expected: { cx: '8', cy: '12', r: '6' } },
@@ -76,7 +76,7 @@ test('each leaf moves and scales every geometry field and text attributes stay s
 });
 
 test('cross-parent grouping follows document order and ungroup fills inherited styles', () => {
-  const factory = new ShapeFactory(), doc = new SvgDocument();
+  const factory = factoryForTests(), doc = new SvgDocument();
   doc.add(factory.create('g', 'left', [])); doc.add(factory.create('g', 'right', []));
   doc.add(factory.create('rect', 'a', ['0', '0', '1', '1']), 'left');
   doc.add(factory.create('rect', 'b', ['0', '0', '1', '1']), 'right');

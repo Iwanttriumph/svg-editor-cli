@@ -4,11 +4,13 @@ import { CommandHistory } from './CommandHistory.js';
 import type { EditCommand } from './commands/EditCommand.js';
 import type { DocumentStore } from './ports/DocumentStore.js';
 
+import type { TreeDecorator } from './Extensions.js';
 export class EditorSession {
   #document: SvgDocument | undefined;
   #path: string | undefined;
   readonly #history = new CommandHistory();
-  constructor(private readonly store: DocumentStore) {}
+  constructor(private readonly store: DocumentStore, private readonly decorators:ReadonlyMap<string,TreeDecorator>=new Map()) {}
+  private baseline():void { for(const d of this.decorators.values())d.saved?.(this.document()); }
   private requireDocument(): SvgDocument {
     if (!this.#document) throw new EditorError("no document. use 'init' or 'read' first");
     return this.#document;
@@ -16,19 +18,19 @@ export class EditorSession {
   document(): SvgDocument { return this.requireDocument().clone(); }
   init(width = 800, height = 600): string {
     const document = new SvgDocument(width, height);
-    this.#document = document; this.#path = undefined; this.#history.barrier();
+    this.#document = document; this.#path = undefined; this.#history.barrier(); this.baseline();
     return `canvas ${width}x${height} created`;
   }
   async read(path: string): Promise<readonly string[]> {
     const parsed = await this.store.read(path);
-    this.#document = parsed.document; this.#path = path; this.#history.barrier();
+    this.#document = parsed.document; this.#path = path; this.#history.barrier(); this.baseline();
     return [...parsed.warnings, `read ${path} (${parsed.document.all().length} elements)`];
   }
   async save(path?: string): Promise<string> {
     const document = this.requireDocument(), target = path ?? this.#path;
     if (!target) throw new EditorError("no file path. use 'save <file.svg>'");
     await this.store.write(target, document.clone());
-    this.#path = target; this.#history.barrier();
+    this.#path = target; this.#history.barrier(); this.baseline();
     return `saved to ${target} (${document.all().length} elements)`;
   }
   canvas(width?: number, height?: number): string {

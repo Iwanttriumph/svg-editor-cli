@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
+import { factoryForTests } from './Factory.js';
 import { XmlSvgCodec } from '../src/infrastructure/XmlSvgCodec.js';
 import { FileDocumentStore } from '../src/infrastructure/FileDocumentStore.js';
 import { DocumentPresenter } from '../src/application/DocumentPresenter.js';
 
-const codec = new XmlSvgCodec(new ShapeFactory());
+const codec = new XmlSvgCodec(factoryForTests());
 
 test('SVG round-trip preserves six shapes, nesting, styles, Unicode and escaped text', () => {
   const source = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><g id="g" fill="red"><rect id="r" x="1.5" y="2" width="3" height="4"/><circle id="c" cx="2" cy="3" r="4"/><ellipse id="e" cx="2" cy="3" rx="4" ry="5"/><line id="l" x1="1" y1="2" x2="3" y2="4" stroke="black"/><text id="t" x="1" y="2" font-size="16" text-anchor="middle">中文 &amp; &lt;标题&gt; "in"</text></g></svg>';

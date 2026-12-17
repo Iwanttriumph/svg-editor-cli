@@ -64,6 +64,7 @@ export class SvgDocument {
   }
   ungroup(id: string): void {
     const group = this.container(id);
+    if (!group.canUngroup) throw new EditorError(`cannot ungroup composite shape: ${id}`);
     const parent = this.parent(group);
     if (parent === this.#root) throw new EditorError(`cannot ungroup top-level container: ${id}`);
     let index = parent.remove(group);

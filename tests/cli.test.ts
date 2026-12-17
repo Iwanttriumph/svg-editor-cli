@@ -4,10 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { CommandDispatcher } from '../src/cli/CommandDispatcher.js';
+import { boot } from '../src/host/Bootstrap.js';
 import { Tokenizer } from '../src/cli/Tokenizer.js';
-import { EditorSession } from '../src/application/EditorSession.js';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import { MemoryStore } from './MemoryStore.js';
 
 test('tokenizer preserves hex colors, quoted in, escaped quotes, empty strings and Windows paths', () => {
@@ -23,7 +21,7 @@ test('tokenizer preserves hex colors, quoted in, escaped quotes, empty strings a
 });
 
 test('dispatcher implements command syntax, no-document errors, optional in and attribute rules', async () => {
-  const factory = new ShapeFactory(), session = new EditorSession(new MemoryStore()), cli = new CommandDispatcher(session, factory);
+  const {session,cli} = await boot(new MemoryStore());
   assert.match((await cli.run('create g g'))[0]!, /^error: no document/);
   assert.match((await cli.run('help'))[0]!, /front <id>/);
   assert.deepEqual(await cli.run('init'), ['canvas 800x600 created']);

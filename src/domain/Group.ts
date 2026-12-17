@@ -7,6 +7,7 @@ export class Group extends Shape {
   constructor(id: string) { super(id, {}); }
   override get children(): readonly Shape[] { return [...this.#children]; }
   override get container(): boolean { return true; }
+  get canUngroup(): boolean { return true; }
   contains(shape: Shape): boolean { return this === shape || this.#children.some(c => c === shape || (c instanceof Group && c.contains(shape))); }
   insert(shape: Shape, index = this.#children.length): void {
     if (shape === this || (shape instanceof Group && shape.contains(this))) throw new EditorError(`cannot group a container into its own descendant: ${shape.id}`);

@@ -6,6 +6,6 @@ export class CreateCommand implements EditCommand {
   execute(document: SvgDocument): string {
     const shape = this.factory.create(this.type, this.id, this.params);
     document.add(shape, this.parent);
-    return `${shape.label} created${this.parent === undefined ? '' : ` in g#${this.parent}`}`;
+    return `${shape.creation}${this.parent === undefined ? '' : ` in g#${this.parent}`}`;
   }
 }
