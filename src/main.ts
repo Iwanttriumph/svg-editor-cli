@@ -1,3 +1,4 @@
+import box from '../plugins/box/index.js';
 import stats from '../plugins/stats/index.js';
 import dir from '../plugins/dir/index.js';
 import { resolve } from 'node:path';
@@ -8,6 +9,7 @@ import { Repl } from './cli/Repl.js';
 const defaults:Entry[]=[
   {module:'./plugins/stats',plugin:stats},
   {module:'./plugins/dir',plugin:dir},
+  {module:'./plugins/box',plugin:box},
 ];
 const {registry,cli}=await boot();
 const args=process.argv.slice(2);
