@@ -14,7 +14,10 @@ export class CommandDispatcher {
       if (command.needsDocument) this.services.session.document();
       if (args.length < command.min || args.length > command.max) throw new EditorError('usage: ' + command.usage);
       const result = await command.run(args, this.services);
-      return typeof result === 'string' ? [result] : result;
+      if (typeof result === 'string') return [result];
+      if (!Array.isArray(result) || result.some((line) => typeof line !== 'string'))
+        throw new EditorError('invalid command output: ' + command.name);
+      return result;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       return ['error: ' + message.replace(/[\r\n]+/gu, ' ')];

@@ -12,6 +12,8 @@ export class ShapeFactory {
   create(type: string, id: string, params: readonly string[]): Shape {
     const provider = this.provider(type);
     const shape = provider.create(id, params);
+    if (shape.id !== id || shape.kind !== provider.name)
+      throw new EditorError('invalid shape from ' + provider.name);
     provider.validate?.(shape);
     return shape;
   }
@@ -19,7 +21,8 @@ export class ShapeFactory {
     const { 'data-kind': kind, ...rest } = attrs;
     const provider = this.provider(kind && this.providers.has(kind) ? kind : type);
     const shape = provider.read(id, rest, text);
-    if (shape.type !== type) throw new EditorError('wrong SVG element for ' + provider.name);
+    if (shape.type !== type || shape.kind !== provider.name || shape.id !== id)
+      throw new EditorError('wrong SVG element for ' + provider.name);
     return shape;
   }
   validate(shape: Shape): void {

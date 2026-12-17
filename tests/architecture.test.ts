@@ -18,7 +18,7 @@ test('source files obey layer dependencies, class naming and centralized shape d
     assert.ok(classes.length <= 1, `${file}: multiple classes`);
     if (classes.length) assert.equal(basename(file, '.ts'), classes[0]![1]);
     if (!allowed[layer]) continue; // Composition root is deliberately unrestricted.
-    for (const match of source.matchAll(/from\s+['"]([^'"]+)['"]/gu)) {
+    for (const match of source.matchAll(/^import\s+(?:[^;]*?\s+from\s+)?['"]([^'"]+)['"]/gmu)) {
       const specifier = match[1]!;
       if (specifier.startsWith('.')) {
         const target = relative(root, resolve(file, '..', specifier)).split(sep)[0]!;

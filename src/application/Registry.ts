@@ -9,10 +9,7 @@ function empty(): Maps {
   return { shapes: new Map(), commands: new Map(), attributes: new Map(), decorators: new Map() };
 }
 function describe(map: Catalog) {
-  return categories
-    .flatMap((key) => Array.from(map[key].keys(), (n) => key + '/' + n))
-    .sort()
-    .join(', ');
+  return categories.flatMap((key) => Array.from(map[key].keys(), (n) => key + '/' + n)).sort();
 }
 export class Registry {
   readonly #entries = empty();
@@ -54,15 +51,19 @@ export class Registry {
       .flatMap((key) =>
         list[key] === undefined
           ? []
-          : Array.isArray(list[key])
+          : Array.isArray(list[key]) && list[key].every((n) => typeof n === 'string')
             ? [...new Set(list[key])].map((n) => key + '/' + n)
             : ['invalid'],
       )
       .sort();
     const actual = describe(staged);
-    if (Object.keys(list).some((k) => !categories.includes(k as Category)) || declared.join(', ') !== actual)
+    if (
+      Object.keys(list).some((k) => !categories.includes(k as Category)) ||
+      declared.length !== actual.length ||
+      declared.some((x, i) => x !== actual[i])
+    )
       throw new Error(
-        `plugin manifest mismatch: ${manifest.name} (declared: ${declared.join(', ')}, registered: ${actual})`,
+        `plugin manifest mismatch: ${manifest.name} (declared: ${declared.join(', ')}, registered: ${actual.join(', ')})`,
       );
     const commit = <K extends Category>(key: K) => {
       for (const [name, value] of staged[key]) this.#entries[key].set(name, value);

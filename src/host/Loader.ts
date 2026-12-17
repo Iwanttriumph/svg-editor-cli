@@ -9,7 +9,7 @@ export interface Entry {
   module: string;
   enabled?: boolean;
   options?: Record<string, unknown>;
-  plugin?: Plugin;
+  plugin?: () => Promise<Plugin>;
 }
 function object(x: unknown): x is Record<string, unknown> {
   return !!x && typeof x === 'object' && !Array.isArray(x);
@@ -52,7 +52,7 @@ export async function load(registry: Registry, entries: Entry[], file: string, r
       while (!existsSync(join(dir, 'package.json')) && dirname(dir) !== dir) dir = dirname(dir);
       manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as Manifest;
       name = manifest.name;
-      plugin = entry.plugin ?? (await import(pathToFileURL(target).href)).default;
+      plugin = entry.plugin ? await entry.plugin() : (await import(pathToFileURL(target).href)).default;
     } catch (e) {
       report(`error: plugin failed to activate: ${name} (${e instanceof Error ? e.message : String(e)})`);
       continue;
