@@ -1,0 +1,49 @@
+@startuml
+title SVG Editor   /   Phase 2     ·     Source dependencies
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #345678
+skinparam packageStyle rectangle
+skinparam packageBorderColor #9FB4C1
+skinparam packageBackgroundColor #F6F9FC
+skinparam componentBorderColor #376984
+skinparam componentBackgroundColor #DBEFF9
+skinparam roundcorner 10
+package "Composition root" {
+  component "main + Bootstrap" as main
+  component "Loader\ncode / JSON" as loader
+}
+package "Plugin packages" {
+  component "Built-in commands + shapes" as built
+  component "stats / dir / box\nboxTag / star" as extra
+  component "NodeDirectory" as dir
+}
+package "Core" {
+  component "Dispatcher + Presenter\nEditorSession + History" as app
+  component "Registry\nstage / verify / commit" as registry
+  component "Command / TreeDecorator\nAttributeHandler / ShapeProvider" as api #CBF1DB
+  component "ShapeFactory / SvgDocument\nShape + Group" as domain
+  component "DocumentStore / SvgCodec" as port
+}
+component "FileDocumentStore\nXmlSvgCodec" as io
+main --> loader
+main --> built
+main --> extra : code
+main --> app
+main --> io
+loader --> registry
+registry --> api
+extra ..> api : implements
+extra --> dir
+built ..> api
+built --> domain
+extra --> domain
+app --> api
+app --> domain
+app --> port
+io ..> port
+io --> domain
+@enduml

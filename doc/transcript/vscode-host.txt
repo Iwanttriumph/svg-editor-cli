@@ -1,0 +1,1 @@
+2026-12-16 23:41:45.981 [info] PASS: VS Code host badges, symbols, edit, malformed XML and recovery
