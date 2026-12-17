@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g id="task" data-kind="box">
+    <circle id="task-rect" r="9"/>
+  </g>
+  <text id="caption">A</text>
+  <text id="caption">B</text>
+</svg>

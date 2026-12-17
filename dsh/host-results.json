@@ -1,0 +1,151 @@
+[
+  {
+    "path": "examples/flowchart-box.svg",
+    "report": {
+      "valid": true,
+      "complete": true,
+      "elements": 8,
+      "shapes": 5,
+      "counts": {
+        "g": 3,
+        "rect": 2,
+        "text": 2,
+        "line": 1
+      },
+      "hierarchy": [
+        {
+          "tag": "svg",
+          "id": "",
+          "line": 2,
+          "depth": 0
+        },
+        {
+          "tag": "g",
+          "id": "flowchart",
+          "line": 2,
+          "depth": 1
+        },
+        {
+          "tag": "g",
+          "id": "n1",
+          "line": 2,
+          "depth": 2
+        },
+        {
+          "tag": "rect",
+          "id": "n1-rect",
+          "line": 2,
+          "depth": 3
+        },
+        {
+          "tag": "text",
+          "id": "n1-label",
+          "line": 2,
+          "depth": 3
+        },
+        {
+          "tag": "g",
+          "id": "n2",
+          "line": 2,
+          "depth": 2
+        },
+        {
+          "tag": "rect",
+          "id": "n2-rect",
+          "line": 2,
+          "depth": 3
+        },
+        {
+          "tag": "text",
+          "id": "n2-label",
+          "line": 2,
+          "depth": 3
+        },
+        {
+          "tag": "line",
+          "id": "arrow1",
+          "line": 2,
+          "depth": 2
+        }
+      ],
+      "issues": []
+    }
+  },
+  {
+    "path": "dsh/examples/broken.svg",
+    "report": {
+      "valid": false,
+      "complete": true,
+      "elements": 4,
+      "shapes": 3,
+      "counts": {
+        "g": 1,
+        "circle": 1,
+        "text": 2
+      },
+      "hierarchy": [
+        {
+          "tag": "svg",
+          "id": "",
+          "line": 1,
+          "depth": 0
+        },
+        {
+          "tag": "g",
+          "id": "task",
+          "line": 2,
+          "depth": 1
+        },
+        {
+          "tag": "circle",
+          "id": "task-rect",
+          "line": 3,
+          "depth": 2
+        },
+        {
+          "tag": "text",
+          "id": "caption",
+          "line": 5,
+          "depth": 1
+        },
+        {
+          "tag": "text",
+          "id": "caption",
+          "line": 6,
+          "depth": 1
+        }
+      ],
+      "issues": [
+        {
+          "line": 6,
+          "problem": "重复 ID caption，首次出现在第 5 行",
+          "fix": "重命名重复节点并更新引用"
+        },
+        {
+          "line": 3,
+          "problem": "类型错误 task-rect",
+          "fix": "确保该 box 直接包含 <rect id=\"task-rect\">"
+        },
+        {
+          "line": 2,
+          "problem": "缺少子部件 task-label",
+          "fix": "确保该 box 直接包含 <text id=\"task-label\">"
+        }
+      ]
+    }
+  },
+  {
+    "path": "dsh/examples/truncated.svg",
+    "report": {
+      "valid": false,
+      "complete": false,
+      "issues": [
+        {
+          "line": 1,
+          "problem": "XML 解析失败 1:21: unexpected close tag.",
+          "fix": "检查标签闭合、引号和转义后重新检查"
+        }
+      ]
+    }
+  }
+]

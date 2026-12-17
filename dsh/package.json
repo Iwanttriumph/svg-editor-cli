@@ -1,0 +1,35 @@
+{
+  "name": "dsh-svg-inspector",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "dsh": "0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "node demo.mjs"
+  },
+  "dependencies": {
+    "saxes": "6.0.0",
+    "svg-editor-cli": "file:.."
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
